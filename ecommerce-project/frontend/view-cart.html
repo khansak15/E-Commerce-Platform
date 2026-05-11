@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Cart - E-Commerce Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html, body{ width:100%; max-width:100%; overflow-x:hidden; }
+    body{ font-family:'Poppins',sans-serif; background:#f5f6f8; color:#171717; line-height:1.55; padding-top:128px; }
+    .container{ max-width:1200px; width:90%; margin:auto; }
+    :root{ --primary-color:#ff3c78; --black:#000; --white:#fff; --grey:#aaa; --line:#e6e6e6; }
+
+    /* Top Bar */
+    .site-header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      width:100%;
+      z-index:500;
+      background:#fff;
+      box-shadow:0 5px 14px rgba(0,0,0,0.08);
+    }
+    .top-txt{ background:#000; color:#fff; }
+    .head{ display:flex; justify-content:space-between; padding:10px; gap:15px; align-items:center; }
+    .head p{ font-weight:500; }
+    #authActions{ display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:10px; }
+    .head a{ color:#fff; text-decoration:none; margin-left:12px; font-weight:600; }
+    .head button{ margin-left:12px; padding:7px 12px; cursor:pointer; border:1px solid #ddd; border-radius:4px; background:#fff; color:#000; font-family:'Poppins',sans-serif; }
+
+    /* Navbar */
+    .navbar{
+      position:relative;
+      background:#fff;
+      z-index:1;
+    }
+    .navbar-container{ display:flex; justify-content:space-between; align-items:center; min-height:68px; position:relative; }
+    .menu-toggle{ display:none; width:42px; height:38px; border:1px solid var(--line); border-radius:4px; background:#fff; color:#000; font-size:23px; line-height:1; cursor:pointer; }
+    .menu-items{ display:flex; align-items:center; flex-wrap:wrap; gap:30px; }
+    .menu-items li{ list-style:none; margin-left:0; }
+    .menu-items a{ text-decoration:none; color:#000; font-weight:500; padding:8px 0; display:inline-block; }
+    .menu-items a:hover{ color:var(--primary-color); }
+    .menu-items button{ cursor:pointer; }
+    .logo img{ max-width:150px; height:auto; display:block; }
+
+    /* Product-style cards retained for consistency */
+    .seller{ padding:35px 0; }
+    .seller h2{ margin:20px 0; }
+    .best-seller{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; align-items:stretch; }
+    .best-p1{ width:100%; margin-bottom:0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; box-shadow:0 6px 20px rgba(0,0,0,0.06); display:flex; flex-direction:column; min-width:0; }
+    .best-p1 img{ width:100%; height:210px; object-fit:contain; background:#fafafa; border-radius:6px; display:block; margin-bottom:12px; }
+    .best-p1 p{ margin:6px 0; overflow-wrap:anywhere; }
+    .buy-now button{
+      background:#ff3c78;
+      color:#fff;
+      border:none;
+      border-radius:4px;
+      padding:9px 10px;
+      cursor:pointer;
+      font-family:'Poppins',sans-serif;
+      font-weight:600;
+    }
+
+    #msgBox{
+      position:fixed;
+      top:10px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#000;
+      color:#fff;
+      padding:10px 20px;
+      border-radius:5px;
+      display:none;
+      z-index:9999;
+      text-align:center;
+      max-width:92%;
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      z-index:1000;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      overflow:auto;
+      background:rgba(0,0,0,0.45);
+    }
+    .modal-content{
+      background:#fff;
+      margin:8% auto;
+      padding:22px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      width:90%;
+      max-width:420px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    }
+    .close-modal{ float:right; font-size:22px; cursor:pointer; }
+    .auth-field{ margin:12px 0; }
+    .auth-field input{
+      width:100%;
+      padding:11px 12px;
+      border:1px solid #ccc;
+      border-radius:4px;
+      font-family:'Poppins',sans-serif;
+    }
+    .modal-content button,
+    #cart button,
+    #checkout-dashboard button{
+      padding:10px 14px;
+      cursor:pointer;
+      margin-top:6px;
+      border:none;
+      border-radius:4px;
+      background:#000;
+      color:#fff;
+      font-family:'Poppins',sans-serif;
+      font-weight:600;
+    }
+    .auth-actions-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top:14px;
+    }
+    .auth-actions-row button{
+      flex:1 1 0;
+      margin-top:0;
+    }
+    .auth-actions-row .auth-secondary{
+      background:#fff;
+      color:#000;
+      border:1px solid #d8d8d8;
+    }
+
+    #cart, #checkout-dashboard{ padding:48px 0; }
+    #cart h2, #checkout-dashboard h2{ margin:0 0 10px; font-size:30px; line-height:1.2; }
+    .section-subtitle{ color:#666; margin-bottom:22px; }
+    .cart-panel,
+    .checkout-card,
+    .order-summary-card,
+    .empty-state,
+    .auth-state{
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fff;
+      box-shadow:0 10px 28px rgba(0,0,0,0.07);
+      max-width:100%;
+      overflow-wrap:anywhere;
+    }
+    .cart-panel{ padding:6px; }
+    .cart-item{
+      display:grid;
+      grid-template-columns:112px minmax(0, 1fr) auto;
+      gap:18px;
+      align-items:center;
+      padding:16px;
+      border-bottom:1px solid var(--line);
+    }
+    .cart-item:last-child{ border-bottom:none; }
+    .cart-item img,
+    .cart-thumb,
+    .summary-thumb{
+      width:96px;
+      height:96px;
+      object-fit:contain;
+      background:#fafafa;
+      border-radius:8px;
+      border:1px solid #f0f0f0;
+      display:block;
+    }
+    .cart-product h3{ margin-bottom:7px; font-size:17px; }
+    .cart-meta{ display:flex; flex-wrap:wrap; gap:10px 18px; color:#666; font-size:14px; }
+    .cart-subtotal{ text-align:right; min-width:150px; }
+    .cart-subtotal strong{ display:block; font-size:18px; color:#111; margin-bottom:8px; }
+    .cart-controls{ display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+    .cart-controls button{ margin-top:0; min-width:40px; padding:9px 12px; }
+    .cart-controls .remove-btn{ background:#fff; color:#111; border:1px solid #ddd; }
+    .cart-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:18px;
+      border-top:1px solid var(--line);
+      background:#fafafa;
+      border-radius:0 0 8px 8px;
+    }
+    .cart-total-line{ color:#555; }
+    .cart-total-line strong{ display:block; color:#111; font-size:24px; }
+    .cart-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    .cart-actions .clear-btn{ background:#fff; color:#111; border:1px solid #ddd; }
+    .cart-actions .checkout-btn,
+    .place-order-btn{ background:var(--primary-color) !important; }
+    .checkout-heading{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .checkout-heading p{ color:#666; margin-top:6px; }
+    .secure-badge{
+      background:#111;
+      color:#fff;
+      padding:8px 12px;
+      border-radius:8px;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .checkout-layout{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) 420px;
+      gap:22px;
+      align-items:start;
+    }
+    .checkout-stack{ display:grid; gap:16px; }
+    .checkout-card,
+    .order-summary-card{ padding:20px; }
+    .checkout-card h3,
+    .order-summary-card h3{ margin-bottom:14px; font-size:18px; }
+    .info-row{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      padding:11px 0;
+      border-bottom:1px solid #f1f1f1;
+    }
+    .info-row:last-child{ border-bottom:none; }
+    .info-label{ color:#777; font-size:13px; }
+    .info-value{ font-weight:600; text-align:right; min-width:0; overflow-wrap:anywhere; }
+    .payment-grid{ display:grid; gap:10px; }
+    .payment-option{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:13px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      cursor:pointer;
+      background:#fff;
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+    .payment-option:hover{ border-color:var(--primary-color); box-shadow:0 8px 18px rgba(255,60,120,0.12); }
+    .payment-option input{ accent-color:var(--primary-color); }
+    .payment-text strong{ display:block; }
+    .payment-text span{ color:#777; font-size:13px; }
+    .summary-list{ display:grid; gap:12px; margin-bottom:16px; }
+    .summary-item{
+      display:grid;
+      grid-template-columns:58px minmax(0, 1fr) auto;
+      gap:12px;
+      align-items:center;
+      padding-bottom:12px;
+      border-bottom:1px solid #f1f1f1;
+    }
+    .summary-thumb{ width:58px; height:58px; }
+    .summary-item h4{ font-size:14px; margin-bottom:4px; }
+    .summary-item p{ color:#777; font-size:13px; }
+    .summary-price{ font-weight:700; text-align:right; }
+    .summary-total{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      margin-top:6px;
+      font-size:18px;
+      font-weight:700;
+    }
+    .summary-total span:last-child{ color:var(--primary-color); font-size:24px; }
+    .place-order-btn{ width:100%; margin-top:18px !important; padding:13px 16px !important; font-size:16px; }
+    #orderConfirmation{
+      margin-top:14px;
+      border-radius:8px;
+      overflow:hidden;
+    }
+    .order-confirmation{
+      background:#f0fff5;
+      border:1px solid #bce7c8;
+      color:#145c2e;
+      padding:14px;
+      border-radius:8px;
+    }
+    .empty-state,
+    .auth-state{
+      padding:30px 20px;
+      text-align:center;
+    }
+    .empty-state h3,
+    .auth-state h3{ margin-bottom:8px; }
+    .empty-state p,
+    .auth-state p{ color:#666; margin-bottom:12px; }
+    .social-footer{ display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .social-footer a{ color:white; text-decoration:none; }
+
+    /* Footer */
+    footer{ background:black; color:white; padding:26px 20px; text-align:center; overflow-wrap:anywhere; }
+
+    /* Responsive */
+    @media(max-width:1024px){
+      .container{ width:94%; }
+      .head{ gap:10px; }
+      .navbar-container{ gap:18px; padding:8px 0; }
+      .best-seller{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .checkout-layout{ grid-template-columns:minmax(0, 1fr) 360px; }
+    }
+
+    @media(max-width:768px){
+      body{ padding-top:136px; }
+      .container{ width:92%; }
+      .head{ flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 0; }
+      .head p{ flex:1 1 155px; }
+      #authActions{ justify-content:flex-end; width:auto; gap:8px; margin-left:auto; flex:0 1 auto; }
+      .head a{ margin-left:0; margin-right:6px; }
+      .head button{ margin-left:0; max-width:100%; }
+      .navbar-container{ min-height:64px; padding:8px 0; }
+      .menu-toggle{ display:inline-flex; align-items:center; justify-content:center; }
+      .menu-items{
+        display:none;
+        position:absolute;
+        top:calc(100% + 8px);
+        left:0;
+        right:0;
+        width:100%;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:8px;
+        box-shadow:0 14px 30px rgba(0,0,0,0.12);
+        padding:8px;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+      }
+      .menu-items.open{ display:flex; }
+      .menu-items li{ margin-left:0; }
+      .menu-items a{ display:block; padding:12px; border-radius:4px; }
+      .menu-items a:hover{ background:#f5f6f8; }
+      .logo{ margin-left:auto; }
+      .logo img{ max-width:135px; height:auto; }
+      #cart, #checkout-dashboard{ padding:34px 0; }
+      #cart h2, #checkout-dashboard h2{ font-size:24px; margin-bottom:18px; }
+      .best-seller{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+      .cart-item{ grid-template-columns:90px minmax(0, 1fr); gap:14px; }
+      .cart-subtotal{ grid-column:1 / -1; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      .cart-controls{ justify-content:flex-start; }
+      .cart-item img, .cart-thumb{ width:84px; height:84px; }
+      .cart-footer{ flex-direction:column; align-items:stretch; }
+      .cart-actions{ justify-content:stretch; }
+      .cart-actions button{ flex:1 1 150px; }
+      .checkout-heading{ align-items:flex-start; flex-direction:column; }
+      .checkout-layout{ grid-template-columns:1fr; }
+      .modal-content{ margin:14% auto; width:92%; }
+    }
+
+    @media(max-width:480px){
+      body{ padding-top:166px; }
+      .container{ width:94%; }
+      .head{ gap:8px; }
+      .head p{ font-size:13px; line-height:1.35; max-width:150px; }
+      #authActions{ gap:6px; }
+      #authActions span{ font-size:13px; max-width:108px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .head a{ font-size:13px; margin-right:0; }
+      .head button{ padding:7px 9px; font-size:13px; }
+      .navbar-container{ min-height:60px; }
+      .logo img{ max-width:125px; }
+      .best-seller{ grid-template-columns:1fr; gap:16px; }
+      #cart h2, #checkout-dashboard h2{ font-size:23px; margin-bottom:8px; }
+      .cart-panel{ padding:0; }
+      .cart-item{ grid-template-columns:1fr; padding:14px; }
+      .cart-item img, .cart-thumb{ width:100%; height:150px; }
+      .cart-subtotal{ display:block; }
+      .cart-controls{ width:100%; margin-top:10px; }
+      .cart-controls button{ min-width:44px; }
+      .cart-controls .remove-btn{ flex:1 1 100%; }
+      .cart-footer{ padding:14px; }
+      .cart-actions{ flex-direction:column; }
+      .cart-actions button{ width:100%; flex:auto; }
+      .checkout-card, .order-summary-card{ padding:16px; }
+      .info-row{ flex-direction:column; gap:4px; }
+      .info-value{ text-align:left; }
+      .summary-item{ grid-template-columns:50px minmax(0, 1fr); }
+      .summary-price{ grid-column:2; text-align:left; }
+      .summary-total span:last-child{ font-size:22px; }
+      .auth-actions-row{ flex-direction:column; }
+      .auth-actions-row button{ width:100%; }
+      #cart button, #checkout-dashboard button{ max-width:100%; }
+      .place-order-btn{ width:100%; }
+      .modal-content{ margin:18% auto; padding:16px; }
+      footer{ padding:22px 12px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="msgBox"></div>
+
+  <header class="site-header">
+    <!-- Top -->
+    <section class="top-txt">
+      <div class="head container">
+        <p>Free shipping, 30-day return guarantee</p>
+        <div id="authActions">
+          <a href="#" onclick="openLogin(); return false;">SIGN IN</a>
+          <button onclick="scrollToSection('cart'); loadCart();">&#128722; View Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-container container">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMobileMenu()">&#9776;</button>
+        <ul class="menu-items" id="primaryMenu">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#shop">Shop</a></li>
+          <li><a href="index.html#blog">Blog</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="logo">
+          <img src="https://i.postimg.cc/TP6JjSTt/logo.webp" width="120" alt="Logo">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Cart -->
+  <section id="cart" class="container">
+    <h2>&#128722; My Cart</h2>
+    <div id="cartItems"></div>
+  </section>
+
+  <!-- Checkout Dashboard -->
+  <section id="checkout-dashboard" class="container">
+    <div class="checkout-heading">
+      <div>
+        <h2>Checkout Dashboard</h2>
+        <p>Review your order and complete checkout.</p>
+      </div>
+      <span class="secure-badge">Secure checkout</span>
+    </div>
+    <div id="checkoutContent"></div>
+  </section>
+
+  <footer>
+    <p>Stay updated with the latest products, deals, and offers - follow us on our social media.</p>
+    <div class="social-footer">
+      <a href="https://facebook.com" target="_blank">Facebook |</a>
+      <a href="https://instagram.com" target="_blank">Instagram |</a>
+      <a href="https://twitter.com" target="_blank">Twitter</a>
+    </div>
+  </footer>
+
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeAuthModal()">X</span>
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="auth-field" id="authNameGroup">
+          <input type="text" id="authName" placeholder="Name">
+        </div>
+        <div class="auth-field">
+          <input type="email" id="authEmail" placeholder="Email" required>
+        </div>
+        <div class="auth-field">
+          <input type="password" id="authPassword" placeholder="Password" required minlength="6">
+        </div>
+        <div class="auth-actions-row">
+          <button type="submit" id="authSubmitButton">Login</button>
+          <button type="button" class="auth-secondary" id="authSwitchButton" onclick="toggleAuthMode()">Sign Up</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    const API_BASE = "http://127.0.0.1:3000/api";
+    let authMode = "login";
+    let currentCart = { items: [], total: 0 };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          "\"": "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    function formatPrice(value) {
+      const amount = Number(value || 0);
+      return "$" + (Number.isInteger(amount) ? amount.toFixed(0) : amount.toFixed(2));
+    }
+
+    function productImageHtml(item, className) {
+      const imageUrl = escapeHtml(item.image_url || "");
+      const name = escapeHtml(item.name || "Product");
+
+      if (!imageUrl) {
+        return `<div class="${className}" aria-label="${name}"></div>`;
+      }
+
+      return `<img class="${className}" src="${imageUrl}" alt="${name}">`;
+    }
+
+    function showMessage(msg) {
+      const box = document.getElementById("msgBox");
+      box.innerText = msg;
+      box.style.display = "block";
+      setTimeout(function() {
+        box.style.display = "none";
+      }, 2500);
+    }
+
+    function scrollToSection(id) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("primaryMenu");
+      const toggle = document.getElementById("menuToggle");
+      const isOpen = menu.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById("primaryMenu");
+      const toggle = document.getElementById("menuToggle");
+      if (menu && toggle) {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function syncHeaderOffset() {
+      const header = document.querySelector(".site-header");
+      if (header) {
+        document.body.style.paddingTop = header.offsetHeight + "px";
+      }
+    }
+
+    function getAuthToken() {
+      return localStorage.getItem("token");
+    }
+
+    function getStoredUser() {
+      try {
+        return JSON.parse(localStorage.getItem("user") || "null");
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function authHeaders() {
+      return {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + getAuthToken()
+      };
+    }
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(API_BASE + path, options);
+      let data = {};
+
+      try {
+        data = await response.json();
+      } catch (err) {
+        data = {};
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      return data;
+    }
+
+    function requireLogin() {
+      if (!getAuthToken()) {
+        showMessage("Please login first");
+        openLogin();
+        return false;
+      }
+
+      return true;
+    }
+
+    function updateAuthUi() {
+      const authActions = document.getElementById("authActions");
+      const user = getStoredUser();
+
+      if (getAuthToken() && user) {
+        authActions.innerHTML = `
+          <span>Hi, ${escapeHtml(user.name || user.email)}</span>
+          <a href="#" onclick="logoutUser(); return false;">LOGOUT</a>
+          <button onclick="scrollToSection('cart'); loadCart();">&#128722; View Cart</button>
+        `;
+      } else {
+        authActions.innerHTML = `
+          <a href="#" onclick="openLogin(); return false;">SIGN IN</a>
+          <button onclick="scrollToSection('cart'); loadCart();">&#128722; View Cart</button>
+        `;
+      }
+
+      syncHeaderOffset();
+    }
+
+    function updateAuthModalButtons() {
+      document.getElementById("authSwitchButton").innerText = authMode === "signup" ? "Sign In" : "Sign Up";
+    }
+
+    function toggleAuthMode() {
+      if (authMode === "signup") {
+        openLogin();
+      } else {
+        openSignup();
+      }
+    }
+
+    function openSignup() {
+      authMode = "signup";
+      document.getElementById("authTitle").innerText = "Sign Up";
+      document.getElementById("authSubmitButton").innerText = "Sign Up";
+      document.getElementById("authNameGroup").style.display = "block";
+      updateAuthModalButtons();
+      document.getElementById("authForm").reset();
+      document.getElementById("authModal").style.display = "block";
+    }
+
+    function openLogin() {
+      authMode = "login";
+      document.getElementById("authTitle").innerText = "Sign In";
+      document.getElementById("authSubmitButton").innerText = "Sign In";
+      document.getElementById("authNameGroup").style.display = "none";
+      updateAuthModalButtons();
+      document.getElementById("authForm").reset();
+      document.getElementById("authModal").style.display = "block";
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").style.display = "none";
+    }
+
+    async function handleAuthSubmit(event) {
+      event.preventDefault();
+
+      if (authMode === "signup") {
+        await signupUser();
+      } else {
+        await loginUser();
+      }
+    }
+
+    async function signupUser() {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      try {
+        const data = await apiRequest("/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        closeAuthModal();
+        updateAuthUi();
+        await loadCart();
+        showMessage("Signup successful");
+      } catch (err) {
+        showMessage(err.message);
+      }
+    }
+
+    async function loginUser() {
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      try {
+        const data = await apiRequest("/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        closeAuthModal();
+        updateAuthUi();
+        await loadCart();
+        showMessage("Login successful");
+      } catch (err) {
+        showMessage(err.message);
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      currentCart = { items: [], total: 0 };
+      updateAuthUi();
+      renderCartAuthMessage();
+      showMessage("Logged out successfully");
+    }
+
+    function renderCartAuthMessage() {
+      document.getElementById("cartItems").innerHTML = `
+        <div class="auth-state">
+          <h3>Sign in to view your cart</h3>
+          <p>Your saved cart and checkout dashboard are available after login.</p>
+          <button onclick="openLogin()">Sign In</button>
+        </div>
+      `;
+      document.getElementById("checkoutContent").innerHTML = `
+        <div class="auth-state">
+          <h3>Checkout requires login</h3>
+          <p>Please sign in before placing an order.</p>
+        </div>
+      `;
+    }
+
+    async function loadCart() {
+      if (!getAuthToken()) {
+        renderCartAuthMessage();
+        return;
+      }
+
+      try {
+        const data = await apiRequest("/cart", {
+          headers: authHeaders()
+        });
+
+        currentCart = data.cart || { items: [], total: 0 };
+        renderCart(currentCart);
+        renderCheckoutDashboard(currentCart);
+      } catch (err) {
+        showMessage(err.message);
+        if (err.message.toLowerCase().includes("token")) {
+          logoutUser();
+        }
+      }
+    }
+
+    function renderCart(cart) {
+      const cartItems = document.getElementById("cartItems");
+
+      if (!cart.items.length) {
+        cartItems.innerHTML = `
+          <div class="empty-state">
+            <h3>Your cart is empty</h3>
+            <p>Add products from the shop to review them here.</p>
+            <button onclick="window.location.href='index.html#shop'">Continue Shopping</button>
+          </div>
+        `;
+        return;
+      }
+
+      const totalItems = cart.items.reduce(function(sum, item) {
+        return sum + Number(item.quantity);
+      }, 0);
+
+      let html = cart.items.map(function(item) {
+        return `
+          <div class="cart-item" id="cart-item-${Number(item.id)}">
+            ${productImageHtml(item, "cart-thumb")}
+            <div class="cart-product">
+              <h3>${escapeHtml(item.name)}</h3>
+              <div class="cart-meta">
+                <span>Price: ${formatPrice(item.price)}</span>
+                <span>Qty: ${Number(item.quantity)}</span>
+              </div>
+            </div>
+            <div class="cart-subtotal">
+              <strong>${formatPrice(item.subtotal)}</strong>
+              <div class="cart-controls">
+                <button onclick="decreaseQuantity(${Number(item.id)})" aria-label="Decrease quantity">-</button>
+                <button onclick="increaseQuantity(${Number(item.id)})" aria-label="Increase quantity">+</button>
+                <button class="remove-btn" onclick="removeCartItem(${Number(item.id)})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      html = `
+        <div class="cart-panel">
+          ${html}
+          <div class="cart-footer">
+            <div class="cart-total-line">
+              <span>Total Items: ${totalItems}</span>
+              <strong>${formatPrice(cart.total)}</strong>
+            </div>
+            <div class="cart-actions">
+              <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+              <button class="checkout-btn" onclick="scrollToSection('checkout-dashboard')">Proceed to Checkout</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      cartItems.innerHTML = html;
+    }
+
+    function findCartItem(cartItemId) {
+      return currentCart.items.find(function(item) {
+        return Number(item.id) === Number(cartItemId);
+      });
+    }
+
+    async function increaseQuantity(cartItemId) {
+      const item = findCartItem(cartItemId);
+      if (!item) return;
+      await updateCartQuantity(cartItemId, Number(item.quantity) + 1);
+    }
+
+    async function decreaseQuantity(cartItemId) {
+      const item = findCartItem(cartItemId);
+      if (!item) return;
+
+      if (Number(item.quantity) <= 1) {
+        showMessage("Quantity cannot be less than 1");
+        return;
+      }
+
+      await updateCartQuantity(cartItemId, Number(item.quantity) - 1);
+    }
+
+    async function updateCartQuantity(cartItemId, quantity) {
+      if (!requireLogin()) return;
+
+      try {
+        await apiRequest("/cart/update/" + cartItemId, {
+          method: "PUT",
+          headers: authHeaders(),
+          body: JSON.stringify({ quantity })
+        });
+
+        await loadCart();
+        showMessage("Cart updated");
+      } catch (err) {
+        showMessage(err.message);
+      }
+    }
+
+    async function removeCartItem(cartItemId) {
+      if (!requireLogin()) return;
+
+      try {
+        await apiRequest("/cart/remove/" + cartItemId, {
+          method: "DELETE",
+          headers: authHeaders()
+        });
+
+        await loadCart();
+        showMessage("Item removed");
+      } catch (err) {
+        showMessage(err.message);
+      }
+    }
+
+    async function clearCart() {
+      if (!requireLogin()) return;
+
+      try {
+        await apiRequest("/cart/clear", {
+          method: "DELETE",
+          headers: authHeaders()
+        });
+
+        await loadCart();
+        showMessage("Cart cleared");
+      } catch (err) {
+        showMessage(err.message);
+      }
+    }
+
+    function renderCheckoutDashboard(cart, confirmationHtml = "") {
+      const checkoutContent = document.getElementById("checkoutContent");
+      const user = getStoredUser();
+
+      if (!getAuthToken() || !user) {
+        checkoutContent.innerHTML = `
+          <div class="auth-state">
+            <h3>Checkout requires login</h3>
+            <p>Please sign in to review your order and place checkout.</p>
+            <button onclick="openLogin()">Sign In</button>
+          </div>
+        `;
+        return;
+      }
+
+      const summary = cart.items.length
+        ? cart.items.map(function(item) {
+            return `
+              <div class="summary-item">
+                ${productImageHtml(item, "summary-thumb")}
+                <div>
+                  <h4>${escapeHtml(item.name)}</h4>
+                  <p>${Number(item.quantity)} x ${formatPrice(item.price)}</p>
+                </div>
+                <span class="summary-price">${formatPrice(item.subtotal)}</span>
+              </div>
+            `;
+          }).join("")
+        : `
+          <div class="empty-state">
+            <h3>Your cart is empty</h3>
+            <p>Add products before placing an order.</p>
+          </div>
+        `;
+
+      checkoutContent.innerHTML = `
+        <div class="checkout-layout">
+          <div class="checkout-stack">
+            <div class="checkout-card">
+              <h3>User Info</h3>
+              <div class="info-row">
+                <span class="info-label">Name</span>
+                <span class="info-value">${escapeHtml(user.name || "Not provided")}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value">${escapeHtml(user.email)}</span>
+              </div>
+            </div>
+            <div class="checkout-card">
+              <h3>Payment Methods</h3>
+              <div class="payment-grid">
+                <label class="payment-option">
+                  <input type="radio" name="payment_method" value="credit_card" checked>
+                  <span class="payment-text">
+                    <strong>Credit Card</strong>
+                    <span>Simulated card payment</span>
+                  </span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment_method" value="cash_on_delivery">
+                  <span class="payment-text">
+                    <strong>Cash on Delivery</strong>
+                    <span>Pay when your parcel arrives</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="order-summary-card">
+            <h3>Order Summary</h3>
+            <div class="summary-list">${summary}</div>
+            <div class="summary-total">
+              <span>Total Amount</span>
+              <span>${formatPrice(cart.total)}</span>
+            </div>
+            <button class="place-order-btn" onclick="checkout()">Place Order</button>
+            <div id="orderConfirmation">${confirmationHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function checkout() {
+      if (!requireLogin()) return;
+
+      if (!currentCart.items.length) {
+        showMessage("Cart is empty");
+        return;
+      }
+
+      const paymentMethod = document.querySelector("input[name='payment_method']:checked")?.value || "cash_on_delivery";
+
+      try {
+        const data = await apiRequest("/orders/checkout", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ payment_method: paymentMethod })
+        });
+
+        await loadCart();
+        renderCheckoutDashboard(currentCart, `
+          <div class="order-confirmation">
+            <p><strong>Order placed successfully.</strong></p>
+            <p>Order ID: ${Number(data.order.id)}</p>
+            <p>Total: ${formatPrice(data.order.total_amount)}</p>
+          </div>
+        `);
+        showMessage("Order placed successfully");
+      } catch (err) {
+        showMessage(err.message);
+      }
+    }
+
+    window.onclick = function(event) {
+      const authModal = document.getElementById("authModal");
+      if (event.target === authModal) {
+        closeAuthModal();
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+      updateAuthUi();
+      loadCart();
+      document.querySelectorAll(".menu-items a").forEach(function(link) {
+        link.addEventListener("click", closeMobileMenu);
+      });
+    });
+
+    window.addEventListener("resize", function() {
+      if (window.innerWidth > 768) {
+        closeMobileMenu();
+      }
+      syncHeaderOffset();
+    });
+
+    window.addEventListener("load", syncHeaderOffset);
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "ecommerce-project",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm install --prefix backend",
+    "start": "npm start --prefix backend",
+    "backend": "npm start --prefix backend"
+  }
+}

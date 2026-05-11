@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skin Care Tips for Men</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html, body{ width:100%; max-width:100%; overflow-x:hidden; }
+    body{ font-family:'Poppins',sans-serif; background:#f5f6f8; color:#171717; line-height:1.7; padding-top:128px; }
+    .container{ max-width:1100px; width:90%; margin:auto; }
+    :root{ --primary-color:#ff3c78; --line:#e6e6e6; }
+
+    .site-header{ position:fixed; top:0; left:0; right:0; width:100%; z-index:500; background:#fff; box-shadow:0 5px 14px rgba(0,0,0,0.08); }
+    .top-txt{ background:#000; color:#fff; }
+    .head{ display:flex; justify-content:space-between; align-items:center; gap:15px; padding:10px 0; }
+    .head p{ font-weight:500; }
+    .head button{ padding:7px 12px; cursor:pointer; border:1px solid #ddd; border-radius:4px; background:#fff; color:#000; font-family:'Poppins',sans-serif; }
+    .navbar{ background:#fff; }
+    .navbar-container{ display:flex; justify-content:space-between; align-items:center; min-height:68px; }
+    .menu-items{ display:flex; align-items:center; gap:30px; }
+    .menu-items li{ list-style:none; }
+    .menu-items a{ text-decoration:none; color:#000; font-weight:500; }
+    .menu-items a:hover{ color:var(--primary-color); }
+    .logo img{ max-width:150px; height:auto; display:block; }
+
+    .blog-hero{ padding:44px 0 24px; }
+    .back-link{ color:#000; text-decoration:none; font-weight:600; display:inline-block; margin-bottom:18px; }
+    .back-link:hover{ color:var(--primary-color); }
+    .blog-title{ font-size:clamp(30px, 5vw, 54px); line-height:1.12; max-width:820px; margin-bottom:12px; }
+    .blog-meta{ color:#666; margin-bottom:24px; }
+    .hero-image{ width:100%; height:clamp(260px, 42vw, 520px); object-fit:contain; border-radius:8px; display:block; box-shadow:0 14px 34px rgba(0,0,0,0.12); background:#fff; }
+
+    .article-wrap{ display:grid; grid-template-columns:minmax(0, 1fr) 280px; gap:28px; align-items:start; padding-bottom:50px; }
+    .article-card, .tip-card{ background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+    .article-card{ padding:30px; }
+    .article-card h2{ margin:26px 0 10px; font-size:24px; line-height:1.25; }
+    .article-card h2:first-child{ margin-top:0; }
+    .article-card p{ color:#333; margin-bottom:14px; }
+    .article-card img{ width:100%; max-height:330px; object-fit:contain; background:#fafafa; border-radius:8px; margin:18px 0; display:block; }
+    .tip-card{ padding:20px; position:sticky; top:140px; }
+    .tip-card h3{ margin-bottom:10px; }
+    .tip-card ul{ padding-left:18px; color:#444; }
+    .tip-card li{ margin-bottom:8px; }
+    .article-button{ display:inline-block; margin-top:16px; background:#000; color:#fff; text-decoration:none; padding:11px 18px; border-radius:4px; font-weight:600; }
+    .article-button:hover{ background:var(--primary-color); }
+
+    footer{ background:#000; color:#fff; padding:26px 20px; text-align:center; overflow-wrap:anywhere; }
+    .social-footer{ display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .social-footer a{ color:#fff; text-decoration:none; }
+
+    @media(max-width:900px){
+      .article-wrap{ grid-template-columns:1fr; }
+      .tip-card{ position:static; }
+    }
+    @media(max-width:768px){
+      body{ padding-top:136px; }
+      .container{ width:92%; }
+      .head{ flex-wrap:wrap; }
+      .menu-items{ gap:18px; flex-wrap:wrap; }
+      .navbar-container{ min-height:62px; }
+      .logo img{ max-width:135px; }
+      .article-card{ padding:22px; }
+    }
+    @media(max-width:480px){
+      body{ padding-top:166px; }
+      .container{ width:94%; }
+      .head p{ font-size:13px; max-width:160px; line-height:1.35; }
+      .head button{ padding:7px 9px; font-size:13px; }
+      .menu-items{ gap:12px; font-size:14px; }
+      .logo img{ max-width:120px; }
+      .blog-hero{ padding-top:30px; }
+      .article-card{ padding:18px; }
+      .article-card h2{ font-size:21px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <section class="top-txt">
+      <div class="head container">
+        <p>Free shipping, 30-day return guarantee</p>
+        <button onclick="window.location.href='view-cart.html'">&#128722; View Cart</button>
+      </div>
+    </section>
+    <nav class="navbar">
+      <div class="navbar-container container">
+        <ul class="menu-items">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#shop">Shop</a></li>
+          <li><a href="index.html#blog">Blog</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="logo">
+          <img src="https://i.postimg.cc/TP6JjSTt/logo.webp" width="120" alt="Logo">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog-hero container">
+      <a class="back-link" href="index.html#blog">Back to Blog</a>
+      <h1 class="blog-title">Skin Care Tips for Men</h1>
+      <p class="blog-meta">Grooming guide - a simple routine for clean and healthy looking skin</p>
+      <img class="hero-image" src="https://www.themancompany.com/cdn/shop/files/1_aa076f60-fc8c-408b-939c-c1a39be30a79.png?v=1770979295&width=533" alt="Skin care kit">
+    </section>
+
+    <section class="article-wrap container">
+      <article class="article-card">
+        <h2>Keep the routine simple</h2>
+        <p>Skin care does not need to be complicated. A simple routine followed daily is better than a large routine used only once. For most men, the basic steps are cleansing, moisturizing, sun protection, and using treatment products only when needed.</p>
+        <p>Start by understanding your skin. If your face feels oily quickly, choose products that feel light. If your skin feels tight or dry after washing, use a gentle cleanser and a hydrating product. The goal is clean and balanced skin, not harsh treatment.</p>
+
+        <h2>Cleanse your face every day</h2>
+        <p>Face wash or cleansing removes sweat, oil, dust, and pollution from the skin. Use a cleanser in the morning and after coming home from outside. Avoid washing with harsh soap because it can make the skin dry and rough.</p>
+        <img src="https://www.themancompany.com/cdn/shop/files/1_aa076f60-fc8c-408b-939c-c1a39be30a79.png?v=1770979295&width=533" alt="Daily skin care products">
+
+        <h2>Use sunscreen and hydration</h2>
+        <p>Sunscreen is one of the most useful skin care products for daytime. It helps protect your skin from sun damage and dullness. If you go outside often, make sunscreen a regular part of your morning routine.</p>
+        <p>Hydration also matters. A hydration mask or moisturizer can help the skin look fresh. If your skin feels dry, use a light moisturizer after washing your face. Drinking enough water and sleeping properly also supports better skin.</p>
+
+        <h2>Use serums and masks carefully</h2>
+        <p>Serums and masks can help with specific concerns. Niacinamide serum may help with uneven tone and oily skin. Salicylic acid serum is commonly used for acne-prone skin. A charcoal mask can help when skin feels oily or clogged, but it should not be overused.</p>
+        <p>Choose products slowly. Add one new product at a time so you can understand how your skin responds. Consistency is more important than using many products together. A clean routine followed for a few weeks gives better results than changing products every few days.</p>
+        <a class="article-button" href="index.html#shop">Shop Skin Care</a>
+      </article>
+
+      <aside class="tip-card">
+        <h3>Simple Routine</h3>
+        <ul>
+          <li>Wash your face daily</li>
+          <li>Use sunscreen in daytime</li>
+          <li>Hydrate dry skin</li>
+          <li>Use serum for specific needs</li>
+          <li>Stay consistent for results</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>Stay updated with the latest products, deals, and offers - follow us on our social media.</p>
+    <div class="social-footer">
+      <a href="https://facebook.com" target="_blank">Facebook |</a>
+      <a href="https://instagram.com" target="_blank">Instagram |</a>
+      <a href="https://twitter.com" target="_blank">Twitter</a>
+    </div>
+  </footer>
+</body>
+</html>
